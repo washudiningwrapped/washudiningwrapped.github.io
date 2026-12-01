@@ -467,7 +467,8 @@ const LOGOS={
  stanleys:{big:'logos/stanleys.png',small:'logos/stanleys-icon.png'},
  bd:'logos/bd.png',
  cafebergson:'logos/cafe-bergson.png',
- kaldis:'logos/kaldis.png'
+ kaldis:'logos/kaldis.png',
+ farmersfridge:{big:'logos/farmers-fridge.png',bg:'#368007'}
 };
 const logoKey=n=>{const k=String(n).toLowerCase().replace(/[^a-z0-9]/g,'');return Object.keys(LOGOS).find(x=>k.startsWith(x))};
 const logoFor=(n,size='big')=>{const l=LOGOS[logoKey(n)];return !l?'':typeof l==='string'?l:(l[size]||l.big||'')};
