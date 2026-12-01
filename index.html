@@ -470,7 +470,9 @@ const LOGOS={
  kaldis:'logos/kaldis.png',
  farmersfridge:{big:'logos/farmers-fridge.png',bg:'#368007'},
  pawsgo:'logos/bd.png',
- ducbistro:'logos/bd.png'
+ ducbistro:'logos/bd.png',
+ village:'logos/bd.png',
+ cherrytree:'logos/cherry-tree.png'
 };
 const logoKey=n=>{const k=String(n).toLowerCase().replace(/[^a-z0-9]/g,'');return Object.keys(LOGOS).find(x=>k.startsWith(x))};
 const logoFor=(n,size='big')=>{const l=LOGOS[logoKey(n)];return !l?'':typeof l==='string'?l:(l[size]||l.big||'')};
