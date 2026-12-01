@@ -143,7 +143,7 @@ h1,h2,.big{perspective:700px}
 .col i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:currentColor;opacity:.35;transform-origin:bottom}
 .col.hot i{opacity:1}
 .col em{font-style:normal;font-weight:900;font-size:16px}
-.receipt{background:var(--paper);color:var(--ink);width:min(100%,380px);padding:26px 26px 34px;font-weight:600;clip-path:polygon(0 0,100% 0,100% 100%,94% 97%,88% 100%,82% 97%,76% 100%,70% 97%,64% 100%,58% 97%,52% 100%,46% 97%,40% 100%,34% 97%,28% 100%,22% 97%,16% 100%,10% 97%,4% 100%,0 97%);box-shadow:0 18px 0 rgba(0,0,0,.18);transform:rotate(-2deg);max-height:100%;overflow:hidden}
+.receipt{background:var(--paper);color:var(--ink);width:min(100%,380px);padding:26px 26px 34px;font-weight:600;clip-path:polygon(0 0,100% 0,100% 100%,94% 97%,88% 100%,82% 97%,76% 100%,70% 97%,64% 100%,58% 97%,52% 100%,46% 97%,40% 100%,34% 97%,28% 100%,22% 97%,16% 100%,10% 97%,4% 100%,0 97%);box-shadow:0 18px 0 rgba(0,0,0,.18);transform:rotate(-2deg)}
 .receipt h3{margin:0 0 4px;font-weight:900;font-size:22px}
 .receipt .sm{font-size:13px;opacity:.7;margin-bottom:14px}
 .line{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed rgba(0,0,0,.25)}
@@ -151,7 +151,7 @@ h1,h2,.big{perspective:700px}
 .line.tot{border:0;border-top:2px solid var(--ink);margin-top:8px;padding-top:10px;font-weight:900;font-size:20px}
 .cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px;width:100%;max-height:100%}
 .cal i{border-radius:3px;background:rgba(255,255,255,.12)}
-.cal i.o1{background:var(--pink)}.cal i.o2{background:#fff}.cal i.x{background:transparent}.cal i.s{outline:2px solid var(--mustard);outline-offset:1px}
+.cal i.o1{background:#fff}.cal i.o2{background:var(--pink)}.cal i.x{background:transparent}.cal i.s{outline:2px solid var(--mustard);outline-offset:1px}
 .calwrap{width:100%;display:flex;flex-direction:column;gap:10px}
 .months{display:flex;justify-content:space-between;font-size:13px;font-weight:600;opacity:.8}
 .key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;font-weight:600}
@@ -357,7 +357,7 @@ h1,h2,.big{perspective:700px}
   <section class="card c6" hidden>
     <div class="words anim"><p class="kick">Your peak month</p><h2 id="s7h"></h2><p id="s7p"></p></div>
     <div class="pic anim"><div class="calwrap"><div class="months" id="mlab"></div><div class="cal" id="cal"></div>
-      <div class="key"><span><i style="background:var(--pink)"></i>1 purchase</span><span><i style="background:#fff"></i>2 or more</span><span><i style="outline:2px solid var(--mustard)"></i>Longest streak</span></div></div></div>
+      <div class="key"><span><i style="background:#fff"></i>1 purchase</span><span><i style="background:var(--pink)"></i>2 or more</span><span><i style="outline:2px solid var(--mustard)"></i>Longest streak</span></div></div></div>
   </section>
   <section class="card c3" hidden>
     <div class="words anim"><p class="kick">The extremes</p><h2>Early bird, night owl</h2><p>The edges of your eating schedule, and your purchases at both ends of the price range.</p></div>
@@ -661,7 +661,13 @@ all.forEach(buildFx);
 const set=i=>{cur=i;cards.forEach((c,j)=>{c.classList.toggle('cur',j===i);c.classList.toggle('on',j===i)});[...prog.children].forEach((b,j)=>b.classList.toggle('on',j<=i));
  document.body.classList.toggle('light',cards[i].matches('.c2,.c5,.c7'));
  const one=cards.length===1;$('count').textContent=one?'':`${i+1} of ${cards.length}`;prog.style.display=one?'none':'';document.querySelector('.nav').style.display=one?'none':'';
- $('prev').disabled=i===0;$('next').disabled=i===cards.length-1;splitWords(cards[i]);countUp(cards[i])};
+ $('prev').disabled=i===0;$('next').disabled=i===cards.length-1;splitWords(cards[i]);countUp(cards[i]);fitReceipt()};
+/* the receipt shrinks to fit short screens so its total is never cut off */
+const fitReceipt=()=>{const r=$('receipt'),card=r&&r.closest('.card');if(!card||!card.classList.contains('cur'))return;
+ r.style.zoom='';const h=r.scrollHeight;if(!h)return;const cs=getComputedStyle(card),pb=parseFloat(cs.paddingBottom),pt=parseFloat(cs.paddingTop);
+ const stacked=innerWidth<=760,pic=r.parentElement,top=stacked?pic.offsetTop+r.offsetTop:pt;
+ const room=card.clientHeight-pb-top-(stacked?4:12);if(h>room)r.style.zoom=Math.max(.5,room/h).toFixed(3)};
+addEventListener('resize',fitReceipt);
 let moving=false,queued=null;
 /* changing cards: the next card opens as a widening circle from where you tapped (or from the
    side you're heading toward) while the old card's words and picture melt away underneath and
