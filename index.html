@@ -732,7 +732,7 @@ const readFiles=async list=>{const fs=[...(list||[])].filter(f=>/\.csv$/i.test(f
  $('file').value=''};
 $('file').addEventListener('change',e=>readFiles(e.target.files));
 $('files').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;loaded.splice(+b.dataset.i,1);prepare()});
-const begin=()=>{if(!ready)return;render(ready.orders,$('name').value.trim()||(isSample?'Forest':''),ready.refunds);setup(true);if(document.activeElement)document.activeElement.blur();requestAnimationFrame(()=>go(1))};
+const begin=()=>{if(!ready)return;render(ready.orders,$('name').value.trim()||'Forest',ready.refunds);setup(true);if(document.activeElement)document.activeElement.blur();requestAnimationFrame(()=>go(1))};
 $('unwrap').addEventListener('click',begin);
 $('name').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();begin()}});
 const drop=$('drop');
